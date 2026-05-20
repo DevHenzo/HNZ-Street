@@ -1,0 +1,2647 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HNZ Street — Catálogo premium de tênis, roupas, bonés e acessórios masculinos e femininos. Nike, Adidas, Jordan, Mizuno. Fale pelo WhatsApp." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>HNZ Street — Tênis, Roupas &amp; Acessórios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — Variáveis globais de design
+       Altere aqui para mudar o tema inteiro do catálogo
+    ============================================================ */
+    :root {
+      --color-bg:          #f7f7f7;
+      --color-surface:     #ffffff;
+      --color-surface-2:   #f0f0f0;
+      --color-ink:         #0a0a0a;
+      --color-ink-2:       #3a3a3a;
+      --color-ink-3:       #8a8a8a;
+      --color-border:      #e4e4e4;
+      --color-accent:      #0a0a0a;
+      --color-accent-inv:  #ffffff;
+      --color-wa:          #25D366;
+      --color-wa-dark:     #1da851;
+      --color-nike:        #111111;
+      --color-adidas:      #000000;
+      --color-jordan:      #ce0000;
+      --color-mizuno:      #003087;
+      --radius-sm:         8px;
+      --radius-md:         14px;
+      --radius-lg:         20px;
+      --radius-xl:         28px;
+      --shadow-sm:         0 2px 8px rgba(0,0,0,.06);
+      --shadow-md:         0 8px 24px rgba(0,0,0,.10);
+      --shadow-lg:         0 20px 48px rgba(0,0,0,.14);
+      --font-main:         'Inter', system-ui, sans-serif;
+      --font-display:      'Space Grotesk', system-ui, sans-serif;
+      --transition:        all .25s cubic-bezier(.4,0,.2,1);
+      --header-h:          68px;
+    }
+
+    /* ============================================================
+       DARK MODE — Tema escuro ativado pela classe no <html>
+    ============================================================ */
+    html.dark {
+      --color-bg:          #0d0d0d;
+      --color-surface:     #161616;
+      --color-surface-2:   #1f1f1f;
+      --color-ink:         #f5f5f5;
+      --color-ink-2:       #c0c0c0;
+      --color-ink-3:       #6a6a6a;
+      --color-border:      #2a2a2a;
+      --color-accent:      #f5f5f5;
+      --color-accent-inv:  #0d0d0d;
+      --shadow-sm:         0 2px 8px rgba(0,0,0,.3);
+      --shadow-md:         0 8px 24px rgba(0,0,0,.45);
+      --shadow-lg:         0 20px 48px rgba(0,0,0,.6);
+    }
+
+    /* Botão de alternância de tema */
+    .btn-theme {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--color-surface-2);
+      border: 1.5px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-ink);
+      font-size: 17px;
+      cursor: pointer;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+    .btn-theme:hover {
+      background: var(--color-border);
+      transform: rotate(20deg) scale(1.1);
+    }
+    /* Adaptações pontuais para o dark mode */
+    html.dark .site-header {
+      background: rgba(13,13,13,.88);
+    }
+    html.dark .nav-mobile {
+      background: var(--color-surface);
+    }
+    html.dark .brands-strip {
+      background: var(--color-surface);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-main);
+      background: var(--color-bg);
+      color: var(--color-ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+    ul, ol { list-style: none; }
+    input, select { font-family: inherit; }
+
+    /* ============================================================
+       UTILITY CLASSES
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .visually-hidden { @extend .sr-only; }
+
+    /* ============================================================
+       HEADER — Fixo no topo com efeito de blur
+    ============================================================ */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--header-h);
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--color-border);
+      z-index: 1000;
+      transition: var(--transition);
+    }
+    .site-header.scrolled {
+      box-shadow: var(--shadow-md);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      gap: 16px;
+    }
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .logo-mark {
+      width: 36px; height: 36px;
+      background: var(--color-ink);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -1px;
+    }
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--color-ink);
+    }
+    /* Nav Desktop */
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-desktop a {
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-ink-2);
+      transition: var(--transition);
+    }
+    .nav-desktop a:hover,
+    .nav-desktop a.active {
+      background: var(--color-surface-2);
+      color: var(--color-ink);
+    }
+    /* Search Bar */
+    .search-bar {
+      flex: 1;
+      max-width: 340px;
+      position: relative;
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 10px 16px 10px 40px;
+      border-radius: 50px;
+      border: 1.5px solid var(--color-border);
+      background: var(--color-surface-2);
+      font-size: 14px;
+      color: var(--color-ink);
+      transition: var(--transition);
+      outline: none;
+    }
+    .search-bar input:focus {
+      background: var(--color-surface);
+      border-color: var(--color-ink);
+      box-shadow: 0 0 0 3px rgba(10,10,10,.08);
+    }
+    .search-bar input::placeholder { color: var(--color-ink-3); }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-ink-3);
+      pointer-events: none;
+    }
+    /* Header Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-wa-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      background: var(--color-wa);
+      color: #fff;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-wa-header:hover {
+      background: var(--color-wa-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37,211,102,.35);
+    }
+    /* Hamburger */
+    .btn-menu {
+      display: none;
+      width: 40px; height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--color-surface-2);
+      align-items: center;
+      justify-content: center;
+      color: var(--color-ink);
+      transition: var(--transition);
+    }
+    .btn-menu:hover { background: var(--color-border); }
+
+    /* Mobile Nav */
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: var(--header-h);
+      left: 0; right: 0;
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      padding: 16px 20px 20px;
+      z-index: 999;
+      box-shadow: var(--shadow-md);
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      color: var(--color-ink-2);
+      transition: var(--transition);
+    }
+    .nav-mobile a:hover { background: var(--color-surface-2); color: var(--color-ink); }
+    .nav-mobile .search-mobile {
+      position: relative;
+      margin-top: 4px;
+    }
+    .nav-mobile .search-mobile input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border-radius: 50px;
+      border: 1.5px solid var(--color-border);
+      background: var(--color-surface-2);
+      font-size: 15px;
+      outline: none;
+    }
+    .nav-mobile .search-mobile input:focus {
+      border-color: var(--color-ink);
+      background: var(--color-surface);
+    }
+    .nav-mobile .search-mobile svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-ink-3);
+    }
+
+    /* ============================================================
+       MAIN — offset para o header fixo
+    ============================================================ */
+    main { padding-top: var(--header-h); }
+
+    /* ============================================================
+       HERO SECTION — Banner principal
+    ============================================================ */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - var(--header-h));
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #0a0a0a;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, #1a1a2e 0%, #0a0a0a 60%);
+    }
+    .hero-glow {
+      position: absolute;
+      right: -100px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding: 80px 0;
+    }
+    .hero-content { color: #fff; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.7);
+      margin-bottom: 28px;
+    }
+    .hero-badge span { width: 6px; height: 6px; background: var(--color-wa); border-radius: 50%; animation: pulse-dot 2s infinite; }
+    @keyframes pulse-dot {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(1.3); }
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+    .hero-title em {
+      font-style: normal;
+      background: linear-gradient(135deg, #fff 30%, rgba(255,255,255,.4));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-subtitle {
+      font-size: 18px;
+      color: rgba(255,255,255,.55);
+      max-width: 420px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: #fff;
+      color: #0a0a0a;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .btn-primary:hover {
+      background: rgba(255,255,255,.88);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255,255,255,.2);
+    }
+    .btn-outline-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border: 1.5px solid rgba(255,255,255,.25);
+      color: #fff;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .btn-outline-white:hover {
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.5);
+      transform: translateY(-2px);
+    }
+    /* Hero Shoe Display */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-shoe-ring {
+      position: relative;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-shoe-ring::before {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255,255,255,.06);
+      animation: spin 20s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hero-shoe-emoji {
+      font-size: 160px;
+      filter: drop-shadow(0 20px 60px rgba(255,255,255,.15));
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      display: block;
+    }
+    .hero-stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,.45);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ============================================================
+       SECTION HEADERS — Cabeçalhos de seção reutilizáveis
+    ============================================================ */
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-tag {
+      display: inline-block;
+      padding: 4px 14px;
+      background: var(--color-surface-2);
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--color-ink-3);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      color: var(--color-ink);
+      margin-bottom: 12px;
+    }
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--color-ink-3);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* ============================================================
+       BRANDS SECTION — Faixa de marcas parceiras
+    ============================================================ */
+    .brands-strip {
+      padding: 32px 0;
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      overflow: hidden;
+    }
+    .brands-track {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      animation: marquee 20s linear infinite;
+      width: max-content;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .brand-item {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: var(--color-border);
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+    .brand-item:hover { color: var(--color-ink); }
+
+    /* ============================================================
+       CATEGORIES SECTION
+    ============================================================ */
+    .categories-section { padding: 72px 0; }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .category-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 3/4;
+      transition: var(--transition);
+    }
+    .category-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .category-card:hover .cat-img { transform: scale(1.05); }
+    .cat-img {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      transition: transform .4s ease;
+    }
+    .cat-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.75) 0%, transparent 60%);
+    }
+    .cat-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 24px 20px;
+    }
+    .cat-label {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+      display: block;
+    }
+    .cat-count {
+      font-size: 13px;
+      color: rgba(255,255,255,.6);
+    }
+    .cat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 7px 14px;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      backdrop-filter: blur(8px);
+      transition: var(--transition);
+    }
+    .cat-btn:hover { background: rgba(255,255,255,.25); }
+
+    /* ============================================================
+       CATALOG SECTION — Seção principal do catálogo
+    ============================================================ */
+    .catalog-section { padding: 72px 0 100px; }
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* ---- SIDEBAR FILTROS ---- */
+    .sidebar {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      padding: 24px;
+      position: sticky;
+      top: calc(var(--header-h) + 20px);
+    }
+    .sidebar-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn-clear-filters {
+      font-size: 12px;
+      color: var(--color-ink-3);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .btn-clear-filters:hover { color: var(--color-ink); }
+    .filter-group { margin-bottom: 24px; }
+    .filter-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--color-ink-3);
+      margin-bottom: 12px;
+    }
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      padding: 6px 14px;
+      border-radius: 50px;
+      border: 1.5px solid var(--color-border);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-ink-2);
+      background: transparent;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--color-ink); color: var(--color-ink); }
+    .chip.active {
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-accent-inv);
+    }
+    .size-chips .chip {
+      min-width: 40px;
+      text-align: center;
+      padding: 6px 10px;
+    }
+    /* Color chips — gerados dinamicamente */
+    .color-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .color-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px 5px 8px;
+      border-radius: 50px;
+      border: 1.5px solid var(--color-border);
+      cursor: pointer;
+      transition: var(--transition);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-ink-2);
+      white-space: nowrap;
+    }
+    .color-chip:hover { border-color: var(--color-ink); color: var(--color-ink); }
+    .color-chip.active {
+      border-color: var(--color-ink);
+      background: var(--color-ink);
+      color: var(--color-accent-inv);
+    }
+    .color-chip.active .color-dot { box-shadow: 0 0 0 2px var(--color-accent-inv); }
+    .color-dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(0,0,0,.15);
+    }
+    /* Mobile filter toggle */
+    .btn-filter-mobile {
+      display: none;
+      width: 100%;
+      padding: 12px 20px;
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-ink);
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+
+    /* ---- CATALOG GRID ---- */
+    .catalog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .catalog-count {
+      font-size: 14px;
+      color: var(--color-ink-3);
+    }
+    .catalog-count strong { color: var(--color-ink); }
+    .catalog-sort {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .catalog-sort select {
+      padding: 8px 14px;
+      border: 1.5px solid var(--color-border);
+      border-radius: 50px;
+      background: var(--color-surface);
+      font-size: 13px;
+      color: var(--color-ink);
+      cursor: pointer;
+      outline: none;
+      transition: var(--transition);
+    }
+    .catalog-sort select:focus { border-color: var(--color-ink); }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    /* ---- PRODUCT CARD ---- */
+    .product-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .product-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity .5s ease, transform .5s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .product-card:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(0,0,0,.08);
+      transform: translateY(-4px);
+    }
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+    }
+    .card-img-bg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      transition: transform .4s ease;
+      position: relative;
+    }
+    .product-card:hover .card-img-bg { transform: scale(1.06); }
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      background: var(--color-ink);
+      color: #fff;
+      border-radius: 50px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .card-badge.new { background: #1a7f4b; }
+    .card-badge.hot { background: #ce0000; }
+    .card-actions-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+    .product-card:hover .card-actions-overlay { opacity: 1; }
+    .btn-view-quick {
+      padding: 10px 22px;
+      background: #fff;
+      color: #0a0a0a;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .btn-view-quick:hover { background: rgba(255,255,255,.88); transform: scale(1.05); }
+    .card-body { padding: 16px; }
+    .card-brand {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--color-ink-3);
+      margin-bottom: 4px;
+    }
+    .card-name {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-ink);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .card-code {
+      font-size: 12px;
+      color: var(--color-ink-3);
+      margin-bottom: 10px;
+      font-family: monospace;
+    }
+    .card-sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .card-size-tag {
+      padding: 3px 8px;
+      background: var(--color-surface-2);
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-ink-2);
+    }
+    .card-footer {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-interest {
+      flex: 1;
+      padding: 10px 12px;
+      background: var(--color-ink);
+      color: #fff;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      transition: var(--transition);
+      text-align: center;
+    }
+    .btn-interest:hover {
+      background: #222;
+      transform: translateY(-1px);
+    }
+    .btn-wa-card {
+      padding: 10px 12px;
+      background: var(--color-wa);
+      color: #fff;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+    .btn-wa-card:hover {
+      background: var(--color-wa-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      grid-column: 1 / -1;
+    }
+    .empty-state-icon { font-size: 64px; margin-bottom: 20px; }
+    .empty-state h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .empty-state p { color: var(--color-ink-3); }
+
+    /* ============================================================
+       MODAL — Detalhes do produto
+    ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.65);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal {
+      background: var(--color-surface);
+      border-radius: var(--radius-xl);
+      max-width: 880px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: scale(.95) translateY(20px);
+      transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+      scrollbar-width: thin;
+    }
+    .modal-overlay.open .modal {
+      transform: scale(1) translateY(0);
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .modal-gallery {
+      background: var(--color-surface-2);
+      border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1;
+      font-size: 160px;
+      position: relative;
+      overflow: hidden;
+    }
+    .modal-gallery-emoji {
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,.15));
+      transition: var(--transition);
+    }
+    .modal-gallery:hover .modal-gallery-emoji { transform: scale(1.08) rotate(-3deg); }
+    .modal-body {
+      padding: 36px 36px 36px 32px;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px; height: 36px;
+      background: var(--color-surface-2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-ink);
+      transition: var(--transition);
+      z-index: 10;
+    }
+    .modal-close:hover { background: var(--color-border); transform: scale(1.1); }
+    .modal-brand {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-ink-3);
+      margin-bottom: 8px;
+    }
+    .modal-name {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .modal-code {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--color-surface-2);
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: monospace;
+      color: var(--color-ink-2);
+      margin-bottom: 20px;
+    }
+    .modal-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--color-ink-2);
+      margin-bottom: 24px;
+    }
+    .modal-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--color-ink-3);
+      margin-bottom: 10px;
+    }
+    .modal-sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .modal-size-btn {
+      min-width: 44px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-ink-2);
+      background: transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+    }
+    .modal-size-btn:hover { border-color: var(--color-ink); color: var(--color-ink); }
+    .modal-size-btn.selected {
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: #fff;
+    }
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+    }
+    .btn-wa-modal {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 24px;
+      background: var(--color-wa);
+      color: #fff;
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .btn-wa-modal:hover {
+      background: var(--color-wa-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37,211,102,.3);
+    }
+    .btn-outline-modal {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-ink-2);
+      transition: var(--transition);
+    }
+    .btn-outline-modal:hover {
+      border-color: var(--color-ink);
+      color: var(--color-ink);
+      background: var(--color-surface-2);
+    }
+
+    /* ============================================================
+       TOAST NOTIFICATION
+    ============================================================ */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0a0a0a;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 9999;
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .site-footer {
+      background: #0a0a0a;
+      color: rgba(255,255,255,.7);
+      padding: 60px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .logo-mark { margin-bottom: 16px; }
+    .footer-brand p {
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      color: rgba(255,255,255,.5);
+    }
+    .footer-social {
+      display: flex;
+      gap: 10px;
+    }
+    .social-btn {
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.6);
+      font-size: 16px;
+      transition: var(--transition);
+    }
+    .social-btn:hover {
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .footer-col-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a {
+      font-size: 14px;
+      color: rgba(255,255,255,.5);
+      transition: var(--transition);
+    }
+    .footer-col ul a:hover { color: #fff; }
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-bottom p { font-size: 13px; color: rgba(255,255,255,.35); }
+    .btn-wa-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--color-wa);
+      color: #fff;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .btn-wa-footer:hover { background: var(--color-wa-dark); transform: translateY(-2px); }
+
+    /* ============================================================
+       LOADING SKELETON
+    ============================================================ */
+    .skeleton {
+      background: linear-gradient(90deg, var(--color-surface-2) 25%, var(--color-border) 50%, var(--color-surface-2) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: var(--radius-sm);
+    }
+    @keyframes shimmer {
+      from { background-position: 200% 0; }
+      to { background-position: -200% 0; }
+    }
+
+    /* ============================================================
+       SCROLL ANIMATION
+    ============================================================ */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-in.in-view { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       RESPONSIVE — Breakpoints organizados
+    ============================================================ */
+    @media (max-width: 1100px) {
+      .catalog-layout { grid-template-columns: 220px 1fr; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 900px) {
+      .nav-desktop { display: none; }
+      .btn-menu { display: flex; }
+      .search-bar { max-width: 240px; }
+      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+      .hero-subtitle { margin: 0 auto 40px; }
+      .hero-actions { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-shoe-ring { width: 280px; height: 280px; }
+      .hero-shoe-emoji { font-size: 110px; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .catalog-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; display: none; }
+      .sidebar.mobile-open { display: block; }
+      .btn-filter-mobile { display: flex; }
+      .modal-grid { grid-template-columns: 1fr; }
+      .modal-gallery { border-radius: var(--radius-xl) var(--radius-xl) 0 0; aspect-ratio: 16/9; }
+    }
+    @media (max-width: 640px) {
+      .search-bar { display: none; }
+      .btn-wa-header span { display: none; }
+      .btn-wa-header { padding: 9px 12px; }
+      .hero-shoe-ring { display: none; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .modal-body { padding: 24px 20px; }
+      .modal-name { font-size: 22px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 400px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER — Cabeçalho fixo com navegação e pesquisa
+  ============================================================ -->
+  <header class="site-header" role="banner" id="site-header">
+    <div class="container">
+      <div class="header-inner">
+
+        <!-- Logo -->
+        <a href="#" class="logo" aria-label="HNZ Street - Página inicial">
+          <div class="logo-mark" aria-hidden="true">H</div>
+          <span class="logo-text">HNZ Street</span>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav class="nav-desktop" aria-label="Navegação principal">
+          <a href="#catalogo" class="active">Catálogo</a>
+          <a href="#categorias">Categorias</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <!-- Barra de Pesquisa Desktop -->
+        <div class="search-bar" role="search">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Buscar por nome, código ou marca..."
+            aria-label="Pesquisar produtos"
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- Ações do Header -->
+        <div class="header-actions">
+          <!-- Botão WhatsApp -->
+          <a
+            href="#"
+            class="btn-wa-header"
+            id="btn-wa-header"
+            aria-label="Falar no WhatsApp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+          <!-- Botão Dark Mode -->
+          <button
+            class="btn-theme"
+            id="btn-theme"
+            aria-label="Alternar tema claro/escuro"
+            title="Alternar tema"
+          >
+            <span id="theme-icon">🌙</span>
+          </button>
+
+          <!-- Botão menu mobile -->
+          <button class="btn-menu" id="btn-menu" aria-label="Abrir menu" aria-expanded="false">
+            <svg id="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Mobile -->
+  <nav class="nav-mobile" id="nav-mobile" aria-label="Menu mobile">
+    <div class="search-mobile" role="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="search" id="search-mobile" placeholder="Buscar produtos..." aria-label="Pesquisar" autocomplete="off" />
+    </div>
+    <a href="#catalogo" onclick="closeMenu()">Catálogo</a>
+    <a href="#categorias" onclick="closeMenu()">Categorias</a>
+    <a href="#sobre" onclick="closeMenu()">Sobre</a>
+    <a href="#contato" onclick="closeMenu()">Contato</a>
+  </nav>
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main>
+
+    <!-- ============================================================
+         HERO — Banner principal
+    ============================================================ -->
+    <section class="hero" aria-label="Banner principal">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-inner">
+
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span aria-hidden="true"></span>
+              Coleção 2025 — Masculino &amp; Feminino
+            </div>
+
+            <h1 class="hero-title">
+              Moda streetwear<br/>
+              <em>do seu jeito,</em><br/>
+              do seu estilo.
+            </h1>
+
+            <p class="hero-subtitle">
+              Tênis, roupas, bonés e acessórios premium para homens e mulheres. 
+              Encontre o que quiser e fale com a gente pelo WhatsApp.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#catalogo" class="btn-primary" aria-label="Ver catálogo completo">
+                Ver Catálogo
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
+              <a href="#categorias" class="btn-outline-white">
+                Explorar Categorias
+              </a>
+            </div>
+
+            <div class="hero-stats" role="region" aria-label="Estatísticas da loja">
+              <div class="hero-stat">
+                <span class="hero-stat-num">200+</span>
+                <span class="hero-stat-label">Produtos</span>
+              </div>
+              <div class="hero-stat">
+                <span class="hero-stat-num">Masc &amp; Fem</span>
+                <span class="hero-stat-label">Para todos</span>
+              </div>
+              <div class="hero-stat">
+                <span class="hero-stat-num">100%</span>
+                <span class="hero-stat-label">Original</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-shoe-ring">
+              <div class="hero-shoe-emoji">👟</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         BRANDS STRIP — Faixa animada de marcas
+    ============================================================ -->
+    <div class="brands-strip" aria-hidden="true">
+      <div class="brands-track" id="brands-track">
+        <span class="brand-item">Nike</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">Adidas</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">Jordan</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">Mizuno</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">Tênis</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">Roupas</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">Bonés</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">Masculino</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">Feminino</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">100% Original</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">HNZ Street</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">Nike</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">Adidas</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">Jordan</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">Mizuno</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">Tênis</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">Roupas</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">Bonés</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">Masculino</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">Feminino</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">100% Original</span>
+        <span class="brand-item">★</span>
+        <span class="brand-item">HNZ Street</span>
+        <span class="brand-item">★</span>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         CATEGORIES — Seção de categorias / marcas
+    ============================================================ -->
+    <section class="categories-section fade-in" id="categorias" aria-labelledby="cat-heading">
+      <div class="container">
+        <header class="section-header">
+          <div class="section-tag" aria-hidden="true">Marcas</div>
+          <h2 class="section-title" id="cat-heading">Explore por Categoria</h2>
+          <p class="section-subtitle">Tênis, roupas, bonés e acessórios masculinos e femininos</p>
+        </header>
+
+        <div class="categories-grid" role="list">
+
+          <article class="category-card" role="listitem" onclick="filterByTipo('Tênis')" style="cursor:pointer;" tabindex="0" aria-label="Ver tênis">
+            <div class="cat-img" style="background: linear-gradient(135deg,#1a1a1a,#3a3a3a)">👟</div>
+            <div class="cat-overlay"></div>
+            <div class="cat-content">
+              <span class="cat-label">Tênis</span>
+              <span class="cat-count">Nike · Adidas · Jordan · Mizuno</span>
+              <div class="cat-btn">Ver modelos →</div>
+            </div>
+          </article>
+
+          <article class="category-card" role="listitem" onclick="filterByTipo('Roupa')" style="cursor:pointer;" tabindex="0" aria-label="Ver roupas">
+            <div class="cat-img" style="background: linear-gradient(135deg,#1a3a1a,#2d5a2d)">👕</div>
+            <div class="cat-overlay"></div>
+            <div class="cat-content">
+              <span class="cat-label">Roupas</span>
+              <span class="cat-count">Camisetas · Moletons · Calças</span>
+              <div class="cat-btn">Ver modelos →</div>
+            </div>
+          </article>
+
+          <article class="category-card" role="listitem" onclick="filterByTipo('Boné')" style="cursor:pointer;" tabindex="0" aria-label="Ver bonés">
+            <div class="cat-img" style="background: linear-gradient(135deg,#3a1a00,#7c3a00)">🧢</div>
+            <div class="cat-overlay"></div>
+            <div class="cat-content">
+              <span class="cat-label">Bonés</span>
+              <span class="cat-count">Dad Hat · Snapback · Trucker</span>
+              <div class="cat-btn">Ver modelos →</div>
+            </div>
+          </article>
+
+          <article class="category-card" role="listitem" onclick="filterByTipo('Acessório')" style="cursor:pointer;" tabindex="0" aria-label="Ver acessórios">
+            <div class="cat-img" style="background: linear-gradient(135deg,#1a0a3a,#3a1a6e)">🎒</div>
+            <div class="cat-overlay"></div>
+            <div class="cat-content">
+              <span class="cat-label">Acessórios</span>
+              <span class="cat-count">Meias · Mochilas · Cintos</span>
+              <div class="cat-btn">Ver modelos →</div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CATALOG — Seção principal com filtros + produtos
+    ============================================================ -->
+    <section class="catalog-section" id="catalogo" aria-labelledby="catalog-heading">
+      <div class="container">
+
+        <header class="section-header fade-in">
+          <div class="section-tag" aria-hidden="true">Catálogo</div>
+          <h2 class="section-title" id="catalog-heading">Todos os Produtos</h2>
+          <p class="section-subtitle">Encontre o tênis perfeito e entre em contato pelo WhatsApp</p>
+        </header>
+
+        <!-- Botão de filtros Mobile -->
+        <button class="btn-filter-mobile" id="btn-filter-mobile" aria-expanded="false" aria-controls="sidebar">
+          <span style="display:flex;align-items:center;gap:8px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/>
+            </svg>
+            Filtros
+          </span>
+          <span id="filter-count-badge" style="background:#0a0a0a;color:#fff;padding:2px 10px;border-radius:50px;font-size:12px">0</span>
+        </button>
+
+        <div class="catalog-layout">
+
+          <!-- SIDEBAR — Filtros -->
+          <aside class="sidebar" id="sidebar" aria-label="Filtros de produtos">
+            <div class="sidebar-title">
+              <span>Filtros</span>
+              <button class="btn-clear-filters" id="btn-clear" onclick="clearFilters()">Limpar tudo</button>
+            </div>
+
+            <!-- Filtro: Marca -->
+            <div class="filter-group">
+              <p class="filter-group-title" id="filter-brand-label">Marca</p>
+              <div class="filter-chips" role="group" aria-labelledby="filter-brand-label">
+                <button class="chip active" data-filter="brand" data-value="all" onclick="setFilter('brand','all',this)">Todas</button>
+                <button class="chip" data-filter="brand" data-value="Nike" onclick="setFilter('brand','Nike',this)">Nike</button>
+                <button class="chip" data-filter="brand" data-value="Adidas" onclick="setFilter('brand','Adidas',this)">Adidas</button>
+                <button class="chip" data-filter="brand" data-value="Jordan" onclick="setFilter('brand','Jordan',this)">Jordan</button>
+                <button class="chip" data-filter="brand" data-value="Mizuno" onclick="setFilter('brand','Mizuno',this)">Mizuno</button>
+              </div>
+            </div>
+
+            <!-- Filtro: Tamanho -->
+            <div class="filter-group">
+              <p class="filter-group-title" id="filter-size-label">Tamanho</p>
+              <div class="filter-chips size-chips" role="group" aria-labelledby="filter-size-label">
+                <button class="chip active" data-filter="size" data-value="all" onclick="setFilter('size','all',this)">Todos</button>
+                <button class="chip" data-filter="size" data-value="37" onclick="setFilter('size','37',this)">37</button>
+                <button class="chip" data-filter="size" data-value="38" onclick="setFilter('size','38',this)">38</button>
+                <button class="chip" data-filter="size" data-value="39" onclick="setFilter('size','39',this)">39</button>
+                <button class="chip" data-filter="size" data-value="40" onclick="setFilter('size','40',this)">40</button>
+                <button class="chip" data-filter="size" data-value="41" onclick="setFilter('size','41',this)">41</button>
+                <button class="chip" data-filter="size" data-value="42" onclick="setFilter('size','42',this)">42</button>
+                <button class="chip" data-filter="size" data-value="43" onclick="setFilter('size','43',this)">43</button>
+                <button class="chip" data-filter="size" data-value="44" onclick="setFilter('size','44',this)">44</button>
+              </div>
+            </div>
+
+            <!-- Filtro: Cor — gerado dinamicamente pelo JavaScript -->
+            <div class="filter-group">
+              <p class="filter-group-title" id="filter-color-label">Cor</p>
+              <div class="color-chips" id="color-chips-container" role="group" aria-labelledby="filter-color-label">
+                <!-- Preenchido pelo JS via buildColorChips() -->
+              </div>
+            </div>
+
+            <!-- Filtro: Modelo -->
+            <div class="filter-group">
+              <p class="filter-group-title" id="filter-model-label">Modelo</p>
+              <div class="filter-chips" role="group" aria-labelledby="filter-model-label">
+                <button class="chip active" data-filter="model" data-value="all" onclick="setFilter('model','all',this)">Todos</button>
+                <button class="chip" data-filter="model" data-value="Corrida" onclick="setFilter('model','Corrida',this)">Corrida</button>
+                <button class="chip" data-filter="model" data-value="Casual" onclick="setFilter('model','Casual',this)">Casual</button>
+                <button class="chip" data-filter="model" data-value="Basquete" onclick="setFilter('model','Basquete',this)">Basquete</button>
+                <button class="chip" data-filter="model" data-value="Streetwear" onclick="setFilter('model','Streetwear',this)">Streetwear</button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Coluna dos Produtos -->
+          <div>
+            <!-- Cabeçalho do catálogo com contagem e ordenação -->
+            <div class="catalog-header">
+              <p class="catalog-count">
+                Mostrando <strong id="product-count">0</strong> produtos
+              </p>
+              <div class="catalog-sort">
+                <label for="sort-select" class="sr-only">Ordenar por</label>
+                <select id="sort-select" aria-label="Ordenar produtos" onchange="sortProducts()">
+                  <option value="default">Ordenar por</option>
+                  <option value="name-asc">Nome: A–Z</option>
+                  <option value="name-desc">Nome: Z–A</option>
+                  <option value="brand">Marca</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Grid de Produtos -->
+            <div class="products-grid" id="products-grid" role="list" aria-label="Lista de produtos">
+              <!-- Preenchido dinamicamente pelo JavaScript -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SOBRE / CONTATO — Seção informativa
+    ============================================================ -->
+    <section style="background:var(--color-surface);padding:72px 0;border-top:1px solid var(--color-border)" id="sobre" aria-labelledby="about-heading">
+      <div class="container">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center" class="fade-in">
+          <div>
+            <div class="section-tag" aria-hidden="true">Sobre nós</div>
+            <h2 class="section-title" id="about-heading" style="text-align:left;margin-bottom:16px">
+              Qualidade e autenticidade em cada par
+            </h2>
+            <p style="color:var(--color-ink-2);line-height:1.8;margin-bottom:20px;font-size:16px">
+              Somos especializados em tênis premium 100% originais. Nosso catálogo é atualizado frequentemente 
+              com os modelos mais desejados do mercado. Atendimento personalizado via WhatsApp.
+            </p>
+            <ul style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px">
+              <li style="display:flex;align-items:center;gap:10px;font-size:15px;color:var(--color-ink-2)">
+                <span style="width:24px;height:24px;background:var(--color-ink);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+                Todos os produtos 100% originais e autênticos
+              </li>
+              <li style="display:flex;align-items:center;gap:10px;font-size:15px;color:var(--color-ink-2)">
+                <span style="width:24px;height:24px;background:var(--color-ink);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+                Atendimento rápido e personalizado via WhatsApp
+              </li>
+              <li style="display:flex;align-items:center;gap:10px;font-size:15px;color:var(--color-ink-2)">
+                <span style="width:24px;height:24px;background:var(--color-ink);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+                Novos modelos adicionados semanalmente
+              </li>
+            </ul>
+            <a href="#" id="btn-wa-about" class="btn-wa-footer" style="display:inline-flex" aria-label="Fale conosco pelo WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              Fale Conosco
+            </a>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center">
+            <div style="background:var(--color-surface-2);border-radius:var(--radius-xl);width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:120px">
+              🏪
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER — Rodapé completo
+  ============================================================ -->
+  <footer class="site-footer" id="contato" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Coluna: Marca -->
+        <div class="footer-brand">
+          <div class="logo" style="margin-bottom:16px">
+            <div class="logo-mark">H</div>
+            <span class="logo-text" style="color:#fff">HNZ Street</span>
+          </div>
+          <p>Catálogo premium de tênis originais. Nike, Adidas, Jordan, Mizuno e muito mais. Atendimento via WhatsApp.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Instagram" title="Instagram">📷</a>
+            <a href="#" class="social-btn" aria-label="TikTok" title="TikTok">🎵</a>
+            <a href="#" class="social-btn" aria-label="Facebook" title="Facebook">📘</a>
+            <a href="#" id="btn-wa-social" class="social-btn" aria-label="WhatsApp" title="WhatsApp">💬</a>
+          </div>
+        </div>
+
+        <!-- Coluna: Marcas -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">Marcas</h3>
+          <ul>
+            <li><a href="#" onclick="filterByBrand('Nike');return false">Nike</a></li>
+            <li><a href="#" onclick="filterByBrand('Adidas');return false">Adidas</a></li>
+            <li><a href="#" onclick="filterByBrand('Jordan');return false">Jordan</a></li>
+            <li><a href="#" onclick="filterByBrand('Mizuno');return false">Mizuno</a></li>
+          </ul>
+        </div>
+
+        <!-- Coluna: Modelos -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">Modelos</h3>
+          <ul>
+            <li><a href="#" onclick="filterByModel('Casual');return false">Casual</a></li>
+            <li><a href="#" onclick="filterByModel('Corrida');return false">Corrida</a></li>
+            <li><a href="#" onclick="filterByModel('Basquete');return false">Basquete</a></li>
+            <li><a href="#" onclick="filterByModel('Streetwear');return false">Streetwear</a></li>
+          </ul>
+        </div>
+
+        <!-- Coluna: Contato -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">Contato</h3>
+          <ul>
+            <li><a href="#" id="btn-wa-footer-link">WhatsApp</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Email</a></li>
+            <li><a href="#">Horário de atendimento</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>© 2025 HNZ Street. Todos os direitos reservados.</p>
+        <a href="#" id="btn-wa-bottom" class="btn-wa-footer" aria-label="Contato WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       MODAL — Detalhe do produto
+  ============================================================ -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-product-name" tabindex="-1">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modal-close" aria-label="Fechar detalhes do produto">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="modal-grid">
+        <!-- Galeria / Imagem -->
+        <div class="modal-gallery" id="modal-gallery" aria-label="Imagem do produto">
+          <div class="modal-gallery-emoji" id="modal-emoji" aria-hidden="true">👟</div>
+        </div>
+
+        <!-- Informações -->
+        <div class="modal-body">
+          <p class="modal-brand" id="modal-brand">—</p>
+          <h2 class="modal-name" id="modal-product-name">—</h2>
+          <code class="modal-code" id="modal-code">—</code>
+          <p class="modal-desc" id="modal-desc">—</p>
+
+          <!-- Tamanhos -->
+          <p class="modal-section-label">Selecione o tamanho</p>
+          <div class="modal-sizes" id="modal-sizes" role="group" aria-label="Tamanhos disponíveis"></div>
+
+          <!-- CTA -->
+          <div class="modal-actions">
+            <a href="#" id="btn-wa-modal" class="btn-wa-modal" target="_blank" rel="noopener noreferrer" aria-label="Enviar interesse pelo WhatsApp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              Tenho Interesse — WhatsApp
+            </a>
+            <button class="btn-outline-modal" onclick="closeModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+              </svg>
+              Voltar ao catálogo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span>✅</span>
+    <span id="toast-msg">Redirecionando para o WhatsApp...</span>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT — Lógica completa do catálogo
+  ============================================================ -->
+  <script>
+    'use strict';
+
+    /* =============================================================
+       ╔══════════════════════════════════════════════════════════╗
+       ║  CONFIGURAÇÕES — Edite aqui as informações da sua loja  ║
+       ╚══════════════════════════════════════════════════════════╝
+       
+       ⚠️  COMO EDITAR:
+       - Troque "5511999999999" pelo seu número do WhatsApp
+         (com código do país: 55 = Brasil + DDD + número)
+       - Exemplo real: "5511987654321"
+    ============================================================= */
+    const CONFIG = {
+      whatsapp: '5511999999999',       // ← TROQUE PELO SEU NÚMERO
+      storeName: 'HNZ Street',
+      defaultMessage: 'Olá! Tenho interesse em um produto do catálogo.',
+    };
+
+    /* =============================================================
+       ╔══════════════════════════════════════════════════════════╗
+       ║  PRODUTOS — Adicione, edite ou remova produtos aqui     ║
+       ╚══════════════════════════════════════════════════════════╝
+
+       ⚠️  COMO ADICIONAR UM PRODUTO NOVO:
+       1. Copie um bloco { ... } existente
+       2. Cole no final do array (antes do último ])
+       3. Troque todos os campos com as informações do novo produto
+       4. Garanta que o "id" seja único (use números sequenciais)
+       5. Para imagens reais: substitua "emoji" por um campo "img"
+          e adapte o card para exibir uma <img> tag
+
+       CAMPOS DE CADA PRODUTO:
+       - id        : número único (não repita)
+       - name      : nome completo do tênis
+       - brand     : marca (Nike | Adidas | Jordan | Mizuno)
+       - code      : código único do produto
+       - sizes     : array de tamanhos disponíveis
+       - colors    : array de cores disponíveis
+       - color     : cor principal para o filtro
+       - model     : tipo (Casual | Corrida | Basquete | Streetwear)
+       - description: texto descritivo do produto
+       - emoji     : emoji ou ícone do produto (temporário)
+       - gradient  : gradiente de fundo do card
+       - badge     : etiqueta (opcional: "new" | "hot" | "")
+       - badgeText : texto da etiqueta
+    ============================================================= */
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Nike Air Force 1 '07",
+        brand: "Nike",
+        code: "AF1-07-WHT",
+        sizes: ["37","38","39","40","41","42","43","44"],
+        colors: ["Branco", "Preto"],
+        color: "Branco",
+        model: "Casual",
+        description: "Um ícone intemporal. O Nike Air Force 1 '07 apresenta o design clássico com tecnologia Air de amortecimento para conforto máximo no dia a dia. Couro premium e sola de borracha durável.",
+        emoji: "👟",
+        gradient: "linear-gradient(135deg,#e8e8e8,#f8f8f8)",
+        badge: "new",
+        badgeText: "Novo",
+      },
+      {
+        id: 2,
+        name: "Nike Air Max 90",
+        brand: "Nike",
+        code: "AM90-BLK",
+        sizes: ["38","39","40","41","42","43"],
+        colors: ["Preto"],
+        color: "Preto",
+        model: "Corrida",
+        description: "Clássico atemporal com tecnologia Air Max visível no calcanhar. Design icônico dos anos 90 com amortecimento superior e estilo inconfundível para o dia a dia.",
+        emoji: "👟",
+        gradient: "linear-gradient(135deg,#1a1a1a,#3d3d3d)",
+        badge: "hot",
+        badgeText: "Hot",
+      },
+      {
+        id: 3,
+        name: "Nike Dunk Low Retro",
+        brand: "Nike",
+        code: "DL-RET-GRY",
+        sizes: ["37","38","39","40","41","42"],
+        colors: ["Cinza"],
+        color: "Cinza",
+        model: "Streetwear",
+        description: "O Dunk Low Retro traz de volta o estilo clássico de basquete dos anos 80 em versão streetwear contemporânea. Couro e camurça de alta qualidade.",
+        emoji: "👟",
+        gradient: "linear-gradient(135deg,#c8c8c8,#e8e8e8)",
+        badge: "",
+        badgeText: "",
+      },
+      {
+        id: 4,
+        name: "Adidas Ultraboost 23",
+        brand: "Adidas",
+        code: "UB23-WHT",
+        sizes: ["38","39","40","41","42","43","44"],
+        colors: ["Branco"],
+        color: "Branco",
+        model: "Corrida",
+        description: "Desempenho máximo com retorno de energia incomparável. A tecnologia Boost oferece amortecimento responsivo para cada passada. Cabedal Primeknit adaptável e elástico.",
+        emoji: "👟",
+        gradient: "linear-gradient(135deg,#f0f0f0,#ffffff)",
+        badge: "",
+        badgeText: "",
+      },
+      {
+        id: 5,
+        name: "Adidas Stan Smith",
+        brand: "Adidas",
+        code: "SS-GRN-WHT",
+        sizes: ["37","38","39","40","41","42"],
+        colors: ["Branco","Verde"],
+        color: "Branco",
+        model: "Casual",
+        description: "O tênis de couro mais vendido da história. O Stan Smith é um símbolo de estilo minimalista que combina com tudo. Design clean e versátil para qualquer look.",
+        emoji: "👟",
+        gradient: "linear-gradient(135deg,#e8f5e8,#f0fff0)",
+        badge: "new",
+        badgeText: "Novo",
+      },
+      {
+        id: 6,
+        name: "Adidas Forum Low",
+        brand: "Adidas",
+        code: "FL-BLK-WHT",
+        sizes: ["38","39","40","41","42","43"],
+        colors: ["Preto"],
+        color: "Preto",
+        model: "Streetwear",
+        description: "Inspirado no basquete dos anos 80, o Forum Low é reinterpretado para a cultura streetwear atual. Cano baixo, tira em velcro e detalhes icônicos em couro.",
+        emoji: "👟",
+        gradient: "linear-gradient(135deg,#111,#222)",
+        badge: "",
+        badgeText: "",
+      },
+      {
+        id: 7,
+        name: "Air Jordan 1 Retro High OG",
+        brand: "Jordan",
+        code: "AJ1-RED-BLK",
+        sizes: ["38","39","40","41","42","43","44"],
+        colors: ["Vermelho","Preto"],
+        color: "Vermelho",
+        model: "Basquete",
+        description: "O tênis mais icônico da história do basquete. O AJ1 Retro High OG traz o design original de 1985 com materiais de alta qualidade. Uma obra de arte que vai além do esporte.",
+        emoji: "👟",
+        gradient: "linear-gradient(135deg,#8b0000,#ce0000)",
+        badge: "hot",
+        badgeText: "Hot",
+      },
+      {
+        id: 8,
+        name: "Air Jordan 4 Retro",
+        brand: "Jordan",
+        code: "AJ4-WHT-CMT",
+        sizes: ["38","39","40","41","42"],
+        colors: ["Branco","Cinza"],
+        color: "Branco",
+        model: "Basquete",
+        description: "Design revolucionário criado por Tinker Hatfield. O AJ4 Retro apresenta malha no cabedal para ventilação e suporte visível no tornozelo. Um clássico absoluto.",
+        emoji: "👟",
+        gradient: "linear-gradient(135deg,#f0f0f0,#e0e0e0)",
+        badge: "",
+        badgeText: "",
+      },
+      {
+        id: 9,
+        name: "Air Jordan 11 Retro",
+        brand: "Jordan",
+        code: "AJ11-BLK-RED",
+        sizes: ["39","40","41","42","43"],
+        colors: ["Preto","Vermelho"],
+        color: "Preto",
+        model: "Basquete",
+        description: "O tênis favorito de Michael Jordan. O AJ11 Retro combina couro envernizado brilhante com malha Ballistic e sola de carbono translúcida. Luxo e performance em um só.",
+        emoji: "👟",
+        gradient: "linear-gradient(135deg,#0a0a0a,#1a1a1a)",
+        badge: "hot",
+        badgeText: "Hot",
+      },
+      {
+        id: 10,
+        name: "Mizuno Wave Prophecy 12",
+        brand: "Mizuno",
+        code: "MWP12-BLU",
+        sizes: ["37","38","39","40","41","42","43","44"],
+        colors: ["Azul"],
+        color: "Azul",
+        model: "Corrida",
+        description: "Amortecimento premium com tecnologia Wave exclusiva da Mizuno. O Wave Prophecy 12 oferece conforto excepcional para longas distâncias e design futurista e arrojado.",
+        emoji: "👟",
+        gradient: "linear-gradient(135deg,#001a5c,#003087)",
+        badge: "new",
+        badgeText: "Novo",
+      },
+      {
+        id: 11,
+        name: "Mizuno Wave Rider 27",
+        brand: "Mizuno",
+        code: "MWR27-GRY",
+        sizes: ["37","38","39","40","41","42","43"],
+        colors: ["Cinza","Azul"],
+        color: "Cinza",
+        model: "Corrida",
+        description: "Leve e responsivo para treinos diários. O Wave Rider 27 combina a tecnologia Wave de amortecimento com cabedal respirável Airyknit para máximo conforto em movimento.",
+        emoji: "👟",
+        gradient: "linear-gradient(135deg,#555,#888)",
+        badge: "",
+        badgeText: "",
+      },
+      {
+        id: 12,
+        name: "Mizuno Wave Sky 7",
+        brand: "Mizuno",
+        code: "MWSKY7-BLK",
+        sizes: ["38","39","40","41","42","43","44"],
+        colors: ["Preto"],
+        color: "Preto",
+        model: "Corrida",
+        description: "Máxima absorção de impacto com Mizuno Enerzy Core de alta resiliência. O Wave Sky 7 é ideal para corredores que buscam proteção superior sem abrir mão da leveza.",
+        emoji: "👟",
+        gradient: "linear-gradient(135deg,#111,#003087)",
+        badge: "",
+        badgeText: "",
+      },
+    ];
+
+    /* =============================================================
+       MAPA DE CORES — Adicione aqui qualquer cor nova
+       Formato: 'Nome da cor no produto': '#hexadecimal'
+       Se a cor não estiver aqui, aparecerá com cinza neutro.
+    ============================================================= */
+    const COLOR_MAP = {
+      'Branco':    '#f0f0f0',
+      'Preto':     '#111111',
+      'Cinza':     '#888888',
+      'Vermelho':  '#ce0000',
+      'Azul':      '#003087',
+      'Verde':     '#1a7f4b',
+      'Amarelo':   '#f5c800',
+      'Laranja':   '#e85d00',
+      'Rosa':      '#e91e8c',
+      'Roxo':      '#6b21a8',
+      'Marrom':    '#7c4a2d',
+      'Bege':      '#d4b896',
+    };
+
+    /* =============================================================
+       ESTADO DA APLICAÇÃO
+    ============================================================= */
+    let state = {
+      filters: {
+        brand: 'all',
+        size: 'all',
+        color: 'all',
+        model: 'all',
+      },
+      search: '',
+      sort: 'default',
+      currentProduct: null,
+      selectedSize: null,
+    };
+
+    /* =============================================================
+       WHATSAPP — Geração de links inteligentes
+       
+       ⚠️  Esta função cria a mensagem automática quando o
+       usuário clica em "Tenho Interesse". 
+       Para personalizar a mensagem, edite o template abaixo.
+    ============================================================= */
+    function buildWALink(product, size = null) {
+      const sizeText = size ? `, tamanho ${size}` : '';
+      // ← Edite esta mensagem para personalizar o texto enviado:
+      const msg = `Olá! Tenho interesse no *${product.name}* (Código: ${product.code}${sizeText}). Poderia me passar mais informações? 😊`;
+      const encoded = encodeURIComponent(msg);
+      return `https://wa.me/${CONFIG.whatsapp}?text=${encoded}`;
+    }
+
+    function buildWAGeneral() {
+      const msg = CONFIG.defaultMessage;
+      return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+    }
+
+    /* =============================================================
+       TOAST — Notificação visual
+    ============================================================= */
+    function showToast(msg = 'Abrindo WhatsApp...') {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    /* =============================================================
+       RENDER PRODUTOS — Renderiza os cards no grid
+    ============================================================= */
+    function getFilteredProducts() {
+      let list = [...PRODUCTS];
+
+      // Filtro: busca textual
+      if (state.search.trim()) {
+        const q = state.search.toLowerCase();
+        list = list.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.code.toLowerCase().includes(q) ||
+          p.brand.toLowerCase().includes(q)
+        );
+      }
+
+      // Filtro: marca
+      if (state.filters.brand !== 'all') {
+        list = list.filter(p => p.brand === state.filters.brand);
+      }
+
+      // Filtro: tamanho
+      if (state.filters.size !== 'all') {
+        list = list.filter(p => p.sizes.includes(state.filters.size));
+      }
+
+      // Filtro: cor — checa tanto o campo "color" quanto o array "colors"
+      if (state.filters.color !== 'all') {
+        list = list.filter(p => {
+          const inArray = Array.isArray(p.colors) && p.colors.includes(state.filters.color);
+          const inSingle = p.color === state.filters.color;
+          return inArray || inSingle;
+        });
+      }
+
+      // Filtro: modelo
+      if (state.filters.model !== 'all') {
+        list = list.filter(p => p.model === state.filters.model);
+      }
+
+      // Ordenação
+      if (state.sort === 'name-asc') list.sort((a,b) => a.name.localeCompare(b.name));
+      if (state.sort === 'name-desc') list.sort((a,b) => b.name.localeCompare(a.name));
+      if (state.sort === 'brand') list.sort((a,b) => a.brand.localeCompare(b.brand));
+
+      return list;
+    }
+
+    function renderProducts() {
+      // Reconstrói os chips de cor sempre que o catálogo é renderizado
+      buildColorChips();
+
+      const grid = document.getElementById('products-grid');
+      const list = getFilteredProducts();
+
+      document.getElementById('product-count').textContent = list.length;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" role="status">
+            <div class="empty-state-icon" aria-hidden="true">🔍</div>
+            <h3>Nenhum produto encontrado</h3>
+            <p>Tente ajustar os filtros ou a busca para encontrar o que procura.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map((p, i) => `
+        <article
+          class="product-card"
+          role="listitem"
+          tabindex="0"
+          aria-label="${p.name} — ${p.brand} — Código: ${p.code}"
+          style="transition-delay: ${Math.min(i * 60, 400)}ms"
+          onclick="openModal(${p.id})"
+          onkeydown="if(event.key==='Enter'||event.key===' ')openModal(${p.id})"
+        >
+          <!-- Imagem / Visual do produto -->
+          <div class="card-img-wrap">
+            <div class="card-img-bg" style="background: ${p.gradient}" aria-hidden="true">
+              ${p.emoji}
+            </div>
+            ${p.badge ? `<span class="card-badge ${p.badge}" aria-label="${p.badgeText}">${p.badgeText}</span>` : ''}
+            <div class="card-actions-overlay" aria-hidden="true">
+              <button class="btn-view-quick" tabindex="-1">Ver detalhes</button>
+            </div>
+          </div>
+
+          <!-- Informações do produto -->
+          <div class="card-body">
+            <p class="card-brand">${p.brand}</p>
+            <h3 class="card-name">${p.name}</h3>
+            <p class="card-code"># ${p.code}</p>
+
+            <!-- Tamanhos disponíveis -->
+            <div class="card-sizes" aria-label="Tamanhos disponíveis">
+              ${p.sizes.slice(0, 5).map(s => `<span class="card-size-tag">${s}</span>`).join('')}
+              ${p.sizes.length > 5 ? `<span class="card-size-tag">+${p.sizes.length - 5}</span>` : ''}
+            </div>
+
+            <!-- Botões de ação -->
+            <div class="card-footer">
+              <button
+                class="btn-interest"
+                aria-label="Tenho interesse em ${p.name}"
+                onclick="event.stopPropagation(); handleInterest(${p.id})"
+              >
+                Tenho Interesse
+              </button>
+              <a
+                href="${buildWALink(p)}"
+                class="btn-wa-card"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Enviar ${p.name} pelo WhatsApp"
+                onclick="event.stopPropagation(); showToast('Abrindo WhatsApp com o produto!')"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+                WA
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      // Animação de entrada com IntersectionObserver
+      requestAnimationFrame(() => {
+        const cards = grid.querySelectorAll('.product-card');
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.classList.add('visible');
+              observer.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        cards.forEach(c => observer.observe(c));
+      });
+
+      updateFilterBadge();
+    }
+
+    /* =============================================================
+       MODAL — Abre detalhes do produto
+    ============================================================= */
+    function openModal(id) {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product) return;
+      state.currentProduct = product;
+      state.selectedSize = null;
+
+      // Preenche os dados do modal
+      document.getElementById('modal-gallery').style.background = product.gradient;
+      document.getElementById('modal-emoji').textContent = product.emoji;
+      document.getElementById('modal-brand').textContent = product.brand;
+      document.getElementById('modal-product-name').textContent = product.name;
+      document.getElementById('modal-code').textContent = `# ${product.code}`;
+      document.getElementById('modal-desc').textContent = product.description;
+
+      // Renderiza os botões de tamanho
+      const sizesEl = document.getElementById('modal-sizes');
+      sizesEl.innerHTML = product.sizes.map(s => `
+        <button
+          class="modal-size-btn"
+          aria-label="Tamanho ${s}"
+          onclick="selectSize('${s}', this)"
+        >${s}</button>
+      `).join('');
+
+      // Define o link do WhatsApp
+      updateModalWALink();
+
+      // Abre o overlay
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+
+      // Foco acessível
+      setTimeout(() => document.getElementById('modal-close').focus(), 100);
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+      state.currentProduct = null;
+      state.selectedSize = null;
+    }
+
+    function selectSize(size, btn) {
+      // Deseleciona todos e seleciona o clicado
+      document.querySelectorAll('.modal-size-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.selectedSize = size;
+      updateModalWALink();
+    }
+
+    function updateModalWALink() {
+      if (!state.currentProduct) return;
+      const link = buildWALink(state.currentProduct, state.selectedSize);
+      const btn = document.getElementById('btn-wa-modal');
+      btn.href = link;
+      btn.onclick = () => showToast('Abrindo WhatsApp...');
+    }
+
+    /* Botão "Tenho Interesse" no card → abre modal */
+    function handleInterest(id) {
+      openModal(id);
+    }
+
+    /* =============================================================
+       CHIPS DE COR — Gerados dinamicamente a partir dos produtos
+       Toda vez que um produto novo tiver uma cor diferente,
+       ela aparece automaticamente como opção de filtro.
+    ============================================================= */
+    function buildColorChips() {
+      // Coleta todas as cores únicas dos produtos (checa color E colors)
+      const allColors = new Set();
+      PRODUCTS.forEach(p => {
+        if (Array.isArray(p.colors)) p.colors.forEach(c => allColors.add(c));
+        if (p.color) allColors.add(p.color);
+      });
+
+      const container = document.getElementById('color-chips-container');
+      if (!container) return;
+
+      // Botão "Todas"
+      let html = `
+        <button
+          class="color-chip active"
+          data-filter="color"
+          data-value="all"
+          aria-label="Todas as cores"
+          onclick="setFilter('color','all',this)"
+        >
+          <span class="color-dot" style="background:linear-gradient(135deg,#fff,#000);border-color:#aaa"></span>
+          Todas
+        </button>
+      `;
+
+      // Um chip por cor encontrada nos produtos
+      allColors.forEach(cor => {
+        const hex = COLOR_MAP[cor] || '#aaaaaa';
+        // Borda visível para cores claras
+        const borderStyle = (cor === 'Branco' || cor === 'Bege') ? 'border-color:#ccc' : '';
+        html += `
+          <button
+            class="color-chip"
+            data-filter="color"
+            data-value="${cor}"
+            aria-label="Filtrar por ${cor}"
+            onclick="setFilter('color','${cor}',this)"
+          >
+            <span class="color-dot" style="background:${hex};${borderStyle}"></span>
+            ${cor}
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      // Restaura o chip ativo conforme o estado atual do filtro
+      container.querySelectorAll('.color-chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.value === state.filters.color);
+      });
+    }
+
+    /* =============================================================
+       FILTROS
+    ============================================================= */
+    function setFilter(type, value, btn) {
+      state.filters[type] = value;
+      // Atualiza os chips ativos
+      document.querySelectorAll(`[data-filter="${type}"]`).forEach(c => {
+        c.classList.toggle('active', c.dataset.value === value);
+      });
+      renderProducts();
+    }
+
+    function filterByBrand(brand) {
+      // Atalho: filtra pela marca e rola até o catálogo
+      state.filters.brand = brand;
+      document.querySelectorAll('[data-filter="brand"]').forEach(c => {
+        c.classList.toggle('active', c.dataset.value === brand);
+      });
+      renderProducts();
+      document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterByModel(model) {
+      state.filters.model = model;
+      document.querySelectorAll('[data-filter="model"]').forEach(c => {
+        c.classList.toggle('active', c.dataset.value === model);
+      });
+      renderProducts();
+      document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function clearFilters() {
+      state.filters = { brand: 'all', size: 'all', color: 'all', model: 'all' };
+      state.search = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('search-mobile').value = '';
+      document.querySelectorAll('.chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.value === 'all');
+      });
+      document.querySelectorAll('.color-chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.value === 'all');
+      });
+      renderProducts();
+    }
+
+    function sortProducts() {
+      state.sort = document.getElementById('sort-select').value;
+      renderProducts();
+    }
+
+    function updateFilterBadge() {
+      const active = Object.values(state.filters).filter(v => v !== 'all').length;
+      document.getElementById('filter-count-badge').textContent = active;
+    }
+
+    /* =============================================================
+       PESQUISA — Busca inteligente em tempo real
+    ============================================================= */
+    function handleSearch(value) {
+      state.search = value;
+      renderProducts();
+    }
+
+    // Debounce para performance na pesquisa
+    function debounce(fn, delay) {
+      let timer;
+      return (...args) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn(...args), delay);
+      };
+    }
+    const debouncedSearch = debounce(handleSearch, 300);
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      debouncedSearch(e.target.value);
+    });
+    document.getElementById('search-mobile').addEventListener('input', e => {
+      document.getElementById('search-input').value = e.target.value;
+      debouncedSearch(e.target.value);
+    });
+
+    /* =============================================================
+       MENU MOBILE
+    ============================================================= */
+    let menuOpen = false;
+    function closeMenu() {
+      menuOpen = false;
+      document.getElementById('nav-mobile').classList.remove('open');
+      document.getElementById('btn-menu').setAttribute('aria-expanded', 'false');
+    }
+    document.getElementById('btn-menu').addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      document.getElementById('nav-mobile').classList.toggle('open', menuOpen);
+      document.getElementById('btn-menu').setAttribute('aria-expanded', String(menuOpen));
+    });
+
+    /* =============================================================
+       SIDEBAR MOBILE — Toggle de filtros
+    ============================================================= */
+    document.getElementById('btn-filter-mobile').addEventListener('click', function() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('mobile-open');
+      const isOpen = sidebar.classList.contains('mobile-open');
+      this.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    /* =============================================================
+       MODAL — Fechar com ESC ou clique no overlay
+    ============================================================= */
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-overlay').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    /* =============================================================
+       HEADER — Efeito ao rolar a página
+    ============================================================= */
+    window.addEventListener('scroll', () => {
+      document.getElementById('site-header').classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    /* =============================================================
+       SCROLL ANIMATIONS — Elementos aparecem ao entrar na viewport
+    ============================================================= */
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+          fadeObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+
+    /* =============================================================
+       WHATSAPP — Links gerais da loja
+    ============================================================= */
+    function setGeneralWALinks() {
+      const generalLink = buildWAGeneral();
+      ['btn-wa-header','btn-wa-about','btn-wa-social','btn-wa-footer-link','btn-wa-bottom'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.href = generalLink;
+          el.target = '_blank';
+          el.rel = 'noopener noreferrer';
+        }
+      });
+    }
+    setGeneralWALinks();
+
+    /* =============================================================
+       LAZY LOADING — Imagens reais (quando adicionar fotos)
+       Substitua os emojis por <img> com loading="lazy" e use:
+       const imgs = document.querySelectorAll('img[data-src]');
+       const imgObs = new IntersectionObserver(...)
+    ============================================================= */
+
+    /* =============================================================
+       INICIALIZAÇÃO — Renderiza os produtos ao carregar
+    ============================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      buildColorChips(); // gera chips de cor a partir dos produtos
+      renderProducts();
+    });
+
+    // Fallback caso DOMContentLoaded já tenha disparado
+    if (document.readyState !== 'loading') {
+      buildColorChips();
+      renderProducts();
+    }
+
+    /* =============================================================
+       DARK MODE — Alternância de tema com persistência
+    ============================================================= */
+    (function() {
+      const html = document.documentElement;
+      const KEY = 'hnz-theme';
+
+      // Aplica o tema salvo — padrão é ESCURO
+      const saved = localStorage.getItem(KEY);
+      if (saved !== 'light') {
+        html.classList.add('dark');
+      }
+
+      function updateIcon() {
+        const isDark = html.classList.contains('dark');
+        document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+        document.getElementById('btn-theme').setAttribute(
+          'aria-label',
+          isDark ? 'Ativar modo claro' : 'Ativar modo escuro'
+        );
+      }
+
+      // Sincroniza ícone na carga
+      updateIcon();
+
+      document.getElementById('btn-theme').addEventListener('click', function() {
+        html.classList.toggle('dark');
+        const isDark = html.classList.contains('dark');
+        localStorage.setItem(KEY, isDark ? 'dark' : 'light');
+        updateIcon();
+      });
+    })();
+
+  </script>
+</body>
+</html>
